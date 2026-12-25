@@ -284,6 +284,22 @@ html:not(.staged) [data-slide="signup"] h1 { font-size: clamp(26px, 8vw, 34px); 
 html.staged .qr svg { width: 232px; height: 232px; }
 html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px !important; }
 </style>
+
+<style data-lead>
+.lead-box{max-width:520px;margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px}
+.lead-box label{display:block;font-size:14px;color:var(--muted);margin-bottom:16px}
+.lead-box input[type=text],.lead-box input[type=tel]{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:14px 16px;font:inherit;font-size:17px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:12px;outline:none}
+.lead-box input:focus{border-color:var(--accent)}
+.lead-box .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4}
+.lead-box .consent input{margin-top:2px;accent-color:var(--accent)}
+.lead-box .consent a{color:var(--text)}
+.lead-box button,.msg-btn{display:inline-block;width:100%;box-sizing:border-box;padding:16px;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.lead-box button:disabled{opacity:.6;cursor:wait}
+.form-err{color:var(--accent-text);font-size:14px;margin:12px 0 0}
+.msg-btns{display:grid;gap:12px;margin-top:16px}
+.msg-btn.tg{background:#229ED9}.msg-btn.max{background:#6b4cff}
+#leadStep2 h3{margin:0 0 6px}
+</style>
 </head>
 <body>
 <div id="deck">
@@ -500,15 +516,22 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
 <!-- 17 -->
 <section class="slide" data-slide="signup" data-title="Запись" role="tabpanel">
   <p class="kicker">Как записаться</p>
-  <h1>Напишите Максиму Шаргородскому — <span class="red">задайте вопросы и забронируйте место.</span></h1>
-  <div class="qr-row" style="margin-top:28px">
-    <div class="qr">
-      <svg viewBox="0 0 25 25" role="img" aria-label="QR-код: Telegram Максима Шаргородского" shape-rendering="crispEdges"><path class="qrline" stroke="#000" d="M0 0.5h7m1 0h1m1 0h1m2 0h1m4 0h7m-25 1h1m5 0h1m1 0h3m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h2m1 0h1m-14 1h1m2 0h10m1 0h1m1 0h2m2 0h1m1 0h3m-25 1h2m1 0h1m3 0h1m5 0h3m4 0h4m-22 1h2m2 0h1m3 0h2m1 0h1m1 0h2m3 0h2m2 0h1m-25 1h2m2 0h1m3 0h2m1 0h2m1 0h4m1 0h1m1 0h4m-24 1h3m1 0h8m2 0h1m2 0h1m5 0h1m-25 1h5m3 0h2m2 0h2m1 0h2m3 0h1m2 0h1m-24 1h2m2 0h1m1 0h3m6 0h1m1 0h1m2 0h5m-25 1h1m2 0h2m2 0h1m4 0h1m1 0h1m2 0h3m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h2m1 0h2m2 0h1m2 0h5m1 0h2m-16 1h2m3 0h1m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h4m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h6m1 0h2m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m3 0h2m4 0h2m2 0h5m-25 1h1m5 0h1m2 0h1m2 0h1m5 0h3m1 0h3m-25 1h7m1 0h2m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1"/></svg>
-      <b>Telegram</b><span>@mshargorodsky</span>
-    </div>
-    <div class="qr">
-      <a href="https://max.ru/u/f9LHodD0cOIISqwcnbTO1JXeEgm35LCVqbsJ1w4H5EopUYxoj9lSWHgvheM" style="color:inherit;text-decoration:none"><svg viewBox="0 0 37 37" role="img" aria-label="QR-код: Max Максима Шаргородского" shape-rendering="crispEdges"><path class="qrline" stroke="#000" d="M0 0.5h7M14 0.5h3M18 0.5h5M25 0.5h3M30 0.5h7M0 1.5h1M6 1.5h1M8 1.5h2M12 1.5h1M14 1.5h1M17 1.5h1M20 1.5h1M26 1.5h1M28 1.5h1M30 1.5h1M36 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M8 2.5h2M12 2.5h1M14 2.5h1M16 2.5h1M18 2.5h1M20 2.5h2M24 2.5h1M26 2.5h3M30 2.5h1M32 2.5h3M36 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h1M13 3.5h3M17 3.5h1M19 3.5h3M23 3.5h1M25 3.5h2M30 3.5h1M32 3.5h3M36 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M9 4.5h5M18 4.5h3M23 4.5h2M28 4.5h1M30 4.5h1M32 4.5h3M36 4.5h1M0 5.5h1M6 5.5h1M10 5.5h1M14 5.5h1M16 5.5h1M18 5.5h1M20 5.5h1M22 5.5h1M24 5.5h1M26 5.5h1M28 5.5h1M30 5.5h1M36 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h1M28 6.5h1M30 6.5h7M8 7.5h1M10 7.5h3M15 7.5h1M18 7.5h2M26 7.5h3M0 8.5h1M6 8.5h1M8 8.5h1M11 8.5h2M14 8.5h2M18 8.5h1M21 8.5h2M25 8.5h2M28 8.5h3M33 8.5h3M0 9.5h1M2 9.5h1M4 9.5h1M9 9.5h1M11 9.5h1M14 9.5h1M18 9.5h1M23 9.5h7M31 9.5h2M34 9.5h2M1 10.5h3M6 10.5h2M9 10.5h2M14 10.5h1M17 10.5h2M20 10.5h1M24 10.5h4M29 10.5h1M32 10.5h1M34 10.5h3M1 11.5h1M3 11.5h3M8 11.5h2M15 11.5h2M18 11.5h1M20 11.5h1M22 11.5h3M26 11.5h1M29 11.5h2M36 11.5h1M1 12.5h6M9 12.5h1M11 12.5h1M14 12.5h1M16 12.5h2M19 12.5h3M24 12.5h1M28 12.5h1M30 12.5h2M36 12.5h1M0 13.5h1M2 13.5h1M8 13.5h3M14 13.5h1M16 13.5h2M19 13.5h2M25 13.5h1M27 13.5h1M31 13.5h1M33 13.5h1M35 13.5h1M0 14.5h1M2 14.5h2M5 14.5h3M9 14.5h1M15 14.5h3M20 14.5h1M24 14.5h5M30 14.5h4M36 14.5h1M1 15.5h1M3 15.5h3M17 15.5h3M29 15.5h1M31 15.5h1M33 15.5h4M0 16.5h1M2 16.5h1M4 16.5h1M6 16.5h2M9 16.5h1M12 16.5h1M14 16.5h3M21 16.5h2M24 16.5h4M29 16.5h2M32 16.5h1M34 16.5h2M0 17.5h2M3 17.5h1M7 17.5h2M12 17.5h2M18 17.5h6M26 17.5h1M28 17.5h1M30 17.5h2M33 17.5h1M35 17.5h1M0 18.5h1M3 18.5h1M6 18.5h1M8 18.5h3M13 18.5h1M15 18.5h1M17 18.5h1M19 18.5h2M23 18.5h1M27 18.5h4M32 18.5h1M34 18.5h1M36 18.5h1M1 19.5h3M5 19.5h1M9 19.5h1M12 19.5h1M18 19.5h1M22 19.5h2M28 19.5h3M33 19.5h1M36 19.5h1M2 20.5h5M8 20.5h4M13 20.5h3M19 20.5h7M27 20.5h4M32 20.5h2M1 21.5h4M7 21.5h2M11 21.5h1M14 21.5h2M18 21.5h2M22 21.5h2M27 21.5h1M29 21.5h1M32 21.5h1M34 21.5h1M1 22.5h1M3 22.5h1M6 22.5h4M14 22.5h2M18 22.5h1M20 22.5h1M22 22.5h1M27 22.5h1M31 22.5h3M35 22.5h2M0 23.5h1M4 23.5h1M9 23.5h4M14 23.5h1M22 23.5h2M27 23.5h1M31 23.5h3M35 23.5h1M1 24.5h10M13 24.5h1M16 24.5h6M24 24.5h2M27 24.5h1M29 24.5h2M36 24.5h1M0 25.5h1M2 25.5h2M5 25.5h1M9 25.5h2M13 25.5h1M16 25.5h2M19 25.5h3M23 25.5h1M25 25.5h3M29 25.5h1M31 25.5h1M33 25.5h2M0 26.5h1M6 26.5h5M12 26.5h1M14 26.5h1M17 26.5h1M21 26.5h1M24 26.5h1M27 26.5h2M32 26.5h2M35 26.5h2M0 27.5h1M2 27.5h1M4 27.5h1M9 27.5h2M12 27.5h4M19 27.5h1M24 27.5h1M27 27.5h1M30 27.5h5M36 27.5h1M0 28.5h1M2 28.5h1M4 28.5h3M8 28.5h1M11 28.5h1M14 28.5h1M16 28.5h3M20 28.5h5M26 28.5h8M35 28.5h1M8 29.5h1M10 29.5h4M16 29.5h2M19 29.5h3M23 29.5h1M27 29.5h2M32 29.5h1M0 30.5h7M10 30.5h1M13 30.5h1M15 30.5h2M19 30.5h1M21 30.5h5M28 30.5h1M30 30.5h1M32 30.5h1M36 30.5h1M0 31.5h1M6 31.5h1M9 31.5h1M12 31.5h2M15 31.5h1M17 31.5h3M24 31.5h1M26 31.5h3M32 31.5h1M35 31.5h2M0 32.5h1M2 32.5h3M6 32.5h1M9 32.5h2M13 32.5h2M16 32.5h1M20 32.5h1M22 32.5h2M26 32.5h7M34 32.5h3M0 33.5h1M2 33.5h3M6 33.5h1M9 33.5h1M12 33.5h1M16 33.5h1M18 33.5h2M21 33.5h3M25 33.5h1M30 33.5h1M34 33.5h1M36 33.5h1M0 34.5h1M2 34.5h3M6 34.5h1M10 34.5h4M15 34.5h2M18 34.5h1M20 34.5h2M26 34.5h1M28 34.5h1M34 34.5h3M0 35.5h1M6 35.5h1M9 35.5h1M11 35.5h1M14 35.5h1M19 35.5h2M22 35.5h1M24 35.5h1M27 35.5h2M30 35.5h1M32 35.5h2M36 35.5h1M0 36.5h7M8 36.5h1M10 36.5h3M14 36.5h4M19 36.5h1M21 36.5h1M24 36.5h2M28 36.5h1M30 36.5h2M34 36.5h1M36 36.5h1"/></svg>
-      <b>Max</b><span>написать в Max</span></a>
+  <h1>Оставьте заявку — <span class="red">мы пришлём условия и забронируем место.</span></h1>
+  <div class="lead-box">
+    <form id="leadForm" novalidate>
+      <label>Имя<input name="name" id="fName" type="text" autocomplete="name" required maxlength="60" placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input name="phone" id="fPhone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00"></label>
+      <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank">Политикой конфиденциальности</a></span></label>
+      <button type="submit" id="fBtn">Оставить заявку</button>
+      <p class="form-err" id="fErr" hidden></p>
+    </form>
+    <div id="leadStep2" hidden>
+      <h3>Спасибо, заявка принята!</h3>
+      <p>Куда вам отправить условия?</p>
+      <div class="msg-btns">
+        <a id="btnTg" class="msg-btn tg" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a id="btnMax" class="msg-btn max" href="#" target="_blank" rel="noopener">Max</a>
+      </div>
     </div>
   </div>
 </section>
@@ -591,6 +614,38 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
   addEventListener('resize', fit);
   fit();
   if (!root.classList.contains('staged') && start > 0) slides[start].scrollIntoView();
+})();
+</script>
+
+<script>
+(function(){
+  var LEAD_ENDPOINT=''; // вебхук SaleBot: уведомление о заявке в Telegram
+  var TG_BOT='https://t.me/mshargorodsky';      // заменить на бота SaleBot
+  var MAX_BOT='https://max.ru/u/f9LHodD0cOIISqwcnbTO1JXeEgm35LCVqbsJ1w4H5EopUYxoj9lSWHgvheM'; // заменить на бота SaleBot
+  var f=document.getElementById('leadForm'); if(!f) return;
+  function err(m){var e=document.getElementById('fErr');e.textContent=m;e.hidden=!m;}
+  function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  function startParam(phone,name){var p='l'+phone+'_';var n=name;var s=p+b64u(n);while(s.length>64&&n.length){n=n.slice(0,-1);s=p+b64u(n);}return s.length>64?('l'+phone):s;}
+  function withStart(url,param){return url.indexOf('/u/')>-1?url:(url+(url.indexOf('?')>-1?'&':'?')+'start='+param);}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); err('');
+    var name=document.getElementById('fName').value.trim();
+    var phone=document.getElementById('fPhone').value.replace(/\D/g,'');
+    if(phone.length===11&&phone[0]==='8')phone='7'+phone.slice(1);
+    if(phone.length===10)phone='7'+phone;
+    if(!name){err('Укажите имя');return;}
+    if(phone.length<10||phone.length>15){err('Проверьте номер телефона');return;}
+    if(!document.getElementById('fConsent').checked){err('Нужно согласие на обработку персональных данных');return;}
+    var btn=document.getElementById('fBtn');btn.disabled=true;btn.textContent='Отправляем…';
+    (LEAD_ENDPOINT?fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:'+'+phone,page:location.href})}).catch(function(){}):Promise.resolve())
+    .finally(function(){
+      var sp=startParam(phone,name);
+      document.getElementById('btnTg').href=withStart(TG_BOT,sp);
+      document.getElementById('btnMax').href=withStart(MAX_BOT,sp);
+      f.hidden=true;document.getElementById('leadStep2').hidden=false;
+      try{ym&&0}catch(e){}
+    });
+  });
 })();
 </script>
 </body>
