@@ -519,8 +519,8 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
   <h1>Оставьте заявку — <span class="red">мы пришлём условия и забронируем место.</span></h1>
   <div class="lead-box">
     <form id="leadForm" novalidate onsubmit="return false">
-      <label>Имя<input name="name" id="fName" type="text" autocomplete="name" required maxlength="60" placeholder="Как к вам обращаться"></label>
-      <label>Телефон<input name="phone" id="fPhone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00"></label>
+      <label>Имя<input name="name" id="fName" type="text" autocomplete="name" required maxlength="60" placeholder="Ваше имя"></label>
+      <label>Телефон<input name="phone" id="fPhone" type="tel" autocomplete="tel" required value="+7 " placeholder="+7 900 000-00-00"></label>
       <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я даю <a href="https://salebot.site/st/7c95137b/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="https://salebot.site/st/825f2f0d/" target="_blank" rel="noopener">Политику обработки персональных данных</a></span></label>
       <p class="msg-q">Куда прислать условия?</p>
       <div class="msg-btns">
@@ -621,6 +621,7 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
   function data(){
     var name=document.getElementById('fName').value.trim();
     var phone=document.getElementById('fPhone').value.replace(/\D/g,'');
+    if(phone.length===12&&phone.slice(0,2)==='78')phone='7'+phone.slice(2);
     if(phone.length===11&&phone[0]==='8')phone='7'+phone.slice(1);
     if(phone.length===10)phone='7'+phone;
     if(!name){err('Укажите имя');return null;}
@@ -632,6 +633,9 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
     var d=data();if(!d){ev.preventDefault();return;}
     ev.currentTarget.href=base+(base.indexOf('?')>-1?'&':'?')+'name='+encodeURIComponent(d.name)+'&phone='+encodeURIComponent(d.phone);
   }
+  var ph=document.getElementById('fPhone');
+  if(ph){ph.addEventListener('blur',function(){if(!ph.value.replace(/\D/g,''))ph.value='+7 ';});
+    ph.addEventListener('focus',function(){if(!ph.value)ph.value='+7 ';});}
   var tg=document.getElementById('btnTg'),mx=document.getElementById('btnMax');
   if(tg)tg.addEventListener('click',function(e){go(TG_LINK,e);});
   if(mx)mx.addEventListener('click',function(e){go(MAX_LINK,e);});
