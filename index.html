@@ -298,7 +298,7 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
 .form-err{color:var(--accent-text);font-size:14px;margin:12px 0 0}
 .msg-btns{display:grid;gap:12px;margin-top:16px}
 .msg-btn.tg{background:#229ED9}.msg-btn.max{background:#6b4cff}
-#leadStep2 h3{margin:0 0 6px}
+.msg-q{margin:4px 0 0;font-weight:600}
 </style>
 </head>
 <body>
@@ -518,21 +518,17 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
   <p class="kicker">Как записаться</p>
   <h1>Оставьте заявку — <span class="red">мы пришлём условия и забронируем место.</span></h1>
   <div class="lead-box">
-    <form id="leadForm" novalidate>
+    <form id="leadForm" novalidate onsubmit="return false">
       <label>Имя<input name="name" id="fName" type="text" autocomplete="name" required maxlength="60" placeholder="Как к вам обращаться"></label>
       <label>Телефон<input name="phone" id="fPhone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00"></label>
-      <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я соглашаюсь на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank">Политикой конфиденциальности</a></span></label>
-      <button type="submit" id="fBtn">Оставить заявку</button>
+      <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я даю <a href="https://salebot.site/st/7c95137b/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="https://salebot.site/st/825f2f0d/" target="_blank" rel="noopener">Политику обработки персональных данных</a></span></label>
+      <p class="msg-q">Куда прислать условия?</p>
+      <div class="msg-btns">
+        <a id="btnTg" class="msg-btn tg" href="#" target="_blank" rel="noopener">Получить в Telegram</a>
+        <a id="btnMax" class="msg-btn max" href="#" target="_blank" rel="noopener">Получить в Max</a>
+      </div>
       <p class="form-err" id="fErr" hidden></p>
     </form>
-    <div id="leadStep2" hidden>
-      <h3>Спасибо, заявка принята!</h3>
-      <p>Куда вам отправить условия?</p>
-      <div class="msg-btns">
-        <a id="btnTg" class="msg-btn tg" href="#" target="_blank" rel="noopener">Telegram</a>
-        <a id="btnMax" class="msg-btn max" href="#" target="_blank" rel="noopener">Max</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -619,33 +615,26 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
 
 <script>
 (function(){
-  var LEAD_ENDPOINT=''; // вебхук SaleBot: уведомление о заявке в Telegram
-  var TG_BOT='https://t.me/mshargorodsky';      // заменить на бота SaleBot
-  var MAX_BOT='https://max.ru/u/f9LHodD0cOIISqwcnbTO1JXeEgm35LCVqbsJ1w4H5EopUYxoj9lSWHgvheM'; // заменить на бота SaleBot
-  var f=document.getElementById('leadForm'); if(!f) return;
+  var TG_LINK='https://salebot.site/r/efb9cf1615e3bc2e78cd6ca97a9cf54c_1';   // ссылка SaleBot для Telegram (@maksimshargorodsky_bot)
+  var MAX_LINK='https://salebot.site/r/9995301b7a4c1ec7c3c5cc4a10b3af05_20';  // ссылка SaleBot для Max
   function err(m){var e=document.getElementById('fErr');e.textContent=m;e.hidden=!m;}
-  function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-  function startParam(phone,name){var p='l'+phone+'_';var n=name;var s=p+b64u(n);while(s.length>64&&n.length){n=n.slice(0,-1);s=p+b64u(n);}return s.length>64?('l'+phone):s;}
-  function withStart(url,param){return url.indexOf('/u/')>-1?url:(url+(url.indexOf('?')>-1?'&':'?')+'start='+param);}
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault(); err('');
+  function data(){
     var name=document.getElementById('fName').value.trim();
     var phone=document.getElementById('fPhone').value.replace(/\D/g,'');
     if(phone.length===11&&phone[0]==='8')phone='7'+phone.slice(1);
     if(phone.length===10)phone='7'+phone;
-    if(!name){err('Укажите имя');return;}
-    if(phone.length<10||phone.length>15){err('Проверьте номер телефона');return;}
-    if(!document.getElementById('fConsent').checked){err('Нужно согласие на обработку персональных данных');return;}
-    var btn=document.getElementById('fBtn');btn.disabled=true;btn.textContent='Отправляем…';
-    (LEAD_ENDPOINT?fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:'+'+phone,page:location.href})}).catch(function(){}):Promise.resolve())
-    .finally(function(){
-      var sp=startParam(phone,name);
-      document.getElementById('btnTg').href=withStart(TG_BOT,sp);
-      document.getElementById('btnMax').href=withStart(MAX_BOT,sp);
-      f.hidden=true;document.getElementById('leadStep2').hidden=false;
-      try{ym&&0}catch(e){}
-    });
-  });
+    if(!name){err('Укажите имя');return null;}
+    if(phone.length<10||phone.length>15){err('Проверьте номер телефона');return null;}
+    if(!document.getElementById('fConsent').checked){err('Нужно согласие на обработку персональных данных');return null;}
+    err('');return {name:name,phone:'+'+phone};
+  }
+  function go(base,ev){
+    var d=data();if(!d){ev.preventDefault();return;}
+    ev.currentTarget.href=base+(base.indexOf('?')>-1?'&':'?')+'name='+encodeURIComponent(d.name)+'&phone='+encodeURIComponent(d.phone);
+  }
+  var tg=document.getElementById('btnTg'),mx=document.getElementById('btnMax');
+  if(tg)tg.addEventListener('click',function(e){go(TG_LINK,e);});
+  if(mx)mx.addEventListener('click',function(e){go(MAX_LINK,e);});
 })();
 </script>
 </body>
