@@ -521,8 +521,7 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
     <form id="leadForm" novalidate onsubmit="return false">
       <label>Имя<input name="name" id="fName" type="text" autocomplete="name" required maxlength="60" placeholder="Ваше имя"></label>
       <label>Телефон<input name="phone" id="fPhone" type="tel" autocomplete="tel" required value="+7 " placeholder="+7 900 000-00-00"></label>
-      <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я даю <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="https://salebot.site/st/825f2f0d/" target="_blank" rel="noopener">Политику обработки персональных данных</a></span></label>
-      <label class="consent"><input type="checkbox" id="fAds"> <span>Согласен(на) получать <a href="/reklama/" target="_blank">рекламные и информационные сообщения</a> (необязательно)</span></label>
+      <label class="consent"><input type="checkbox" id="fConsent" required> <span>Я даю <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a>, принимаю <a href="/privacy/" target="_blank">Политику обработки персональных данных</a> и условия <a href="/offer/" target="_blank">публичной оферты</a></span></label>
       <p class="msg-q">Куда прислать условия?</p>
       <div class="msg-btns">
         <a id="btnTg" class="msg-btn tg" href="#" target="_blank" rel="noopener">Получить в Telegram</a>
@@ -627,12 +626,12 @@ html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px
     if(phone.length===10)phone='7'+phone;
     if(!name){err('Укажите имя');return null;}
     if(phone.length<10||phone.length>15){err('Проверьте номер телефона');return null;}
-    if(!document.getElementById('fConsent').checked){err('Нужно согласие на обработку персональных данных');return null;}
-    err('');return {name:name,phone:'+'+phone,ads:document.getElementById('fAds').checked?'да':'нет'};
+    if(!document.getElementById('fConsent').checked){err('Отметьте галочку согласия, чтобы оставить заявку');return null;}
+    err('');return {name:name,phone:'+'+phone};
   }
   function go(base,ev){
     var d=data();if(!d){ev.preventDefault();return;}
-    ev.currentTarget.href=base+(base.indexOf('?')>-1?'&':'?')+'name='+encodeURIComponent(d.name)+'&phone='+encodeURIComponent(d.phone)+'&ad_consent='+encodeURIComponent(d.ads);
+    ev.currentTarget.href=base+(base.indexOf('?')>-1?'&':'?')+'name='+encodeURIComponent(d.name)+'&phone='+encodeURIComponent(d.phone);
   }
   var ph=document.getElementById('fPhone');
   if(ph){ph.addEventListener('blur',function(){if(!ph.value.replace(/\D/g,''))ph.value='+7 ';});
