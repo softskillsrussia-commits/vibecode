@@ -1,8 +1,598 @@
-<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Онлайн-мастерская по внедрению ИИ в бизнес и работу</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;padding:20px}h1{font-size:32px;margin:0 0 12px}p{color:#bbb;margin:6px 0}a{color:#ff6b5b}</style></head>
-<body><div><h1>Онлайн-мастерская по внедрению ИИ в бизнес и работу</h1>
-<p>Старт 21 января 2027 · 8 недель · онлайн</p>
-<p>Страница скоро появится. Вопросы и бронь места — <a href="https://t.me/mshargorodsky">Максим Шаргородский в Telegram</a>.</p>
-<p><a href="/offer/">Публичная оферта</a></p></div></body></html>
+<meta name="description" content="8 недель практики: соберите работающее ИИ-решение для своего бизнеса без программистов. Старт 21 января 2027, онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #d2d2d7;
+  --brand: #f4a300;
+  --accent: #e10600;
+  --accent-text: #e10600;
+  --danger: #1d1d1f;
+  --on-accent: #f5f5f7;
+  --c1: #e10600;
+  --c2: #1f86c4;
+  --c3: #178f63;
+  --c4: #7b5cd6;
+  --c5: #a98000;
+  --c6: #a64fb8;
+  --seq-1: #fe9889;
+  --seq-2: #ff5341;
+  --seq-3: #e00b03;
+  --seq-4: #aa0401;
+  --seq-5: #770301;
+  --ok: #2f8a3e;
+  --warn: #b86e00;
+}
+html[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #141418;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #1a1a1a;
+  --brand: #f4a300;
+  --accent: #e10600;
+  --accent-text: #fd0600;
+  --danger: #f5f5f7;
+  --on-accent: #f5f5f7;
+  --c1: #e10600;
+  --c2: #2a8fcc;
+  --c3: #1f9f72;
+  --c4: #8a6ce0;
+  --c5: #d45f8c;
+  --c6: #a8841a;
+  --seq-1: #980401;
+  --seq-2: #c60701;
+  --seq-3: #f0271a;
+  --seq-4: #ff6a58;
+  --seq-5: #fea193;
+  --ok: #45a85a;
+  --warn: #d19a1f;
+}
+</style>
+<meta name="lite-design" content="P-bb29b568 | client_accent">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+#deck { max-width: 1100px; margin: 0 auto; padding-inline: 16px; }
+
+/* menu */
+.bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--border); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+.logo { font-weight: 800; font-size: 15px; white-space: nowrap; }
+.logo i { font-style: normal; color: var(--accent-text); }
+.tabs { display: flex; gap: 4px; flex: 1; min-width: 0; max-width: 420px; margin-left: auto; align-items: center; }
+.tabs button { flex: 1; height: 20px; min-width: 6px; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
+.tabs button::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .3; }
+.tabs button.done::after { opacity: .6; }
+.tabs button[aria-selected="true"]::after { background: var(--accent); opacity: 1; }
+.icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* slide */
+.slide { display: none; padding: 48px 0 32px; min-height: calc(100vh - 140px); }
+.slide.on { display: block; }
+.kicker { font: 600 12px "SF Mono", Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 14px; }
+h1 { font-size: clamp(36px, 7vw, 76px); line-height: 1.02; font-weight: 900; letter-spacing: -.03em; margin: 0 0 20px; }
+h2 { font-size: clamp(28px, 4.6vw, 48px); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin: 0 0 24px; max-width: 900px; }
+h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; line-height: 1.3; }
+.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+.lead b { color: var(--text); }
+.red { color: var(--accent-text); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.muted { color: var(--muted); }
+.card p, .card li { color: var(--muted); font-size: 15px; margin: 0; }
+ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+ul.ticks li { position: relative; padding-left: 26px; }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 3px; border-radius: 2px; background: var(--accent); }
+.num { font: 700 12px "SF Mono", Menlo, Consolas, monospace; color: var(--accent-text); display: block; margin-bottom: 8px; }
+.ph { color: var(--warn); font-weight: 600; }
+.flag { color: var(--warn); font-size: 14px; margin-top: 12px; }
+.fig { margin: 0 0 24px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.big { font-size: clamp(40px, 6vw, 64px); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+.nav-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; gap: 12px; }
+.nav-foot button { font: 600 14px Inter, sans-serif; border-radius: 12px; padding: 12px 18px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.nav-foot button.next { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.nav-foot .count { font: 600 13px "SF Mono", Menlo, Consolas, monospace; color: var(--muted); }
+
+/* svg paint by job */
+.s-acc { fill: var(--accent); } .s-surf { fill: var(--surface); } .s-bg { fill: var(--bg); }
+.s-mut { fill: var(--muted); } .s-txt { fill: var(--text); } .s-c2 { fill: var(--c2); } .s-c3 { fill: var(--c3); } .s-c4 { fill: var(--c4); } .s-c6 { fill: var(--c6); }
+.s-seq1 { fill: var(--seq-1); } .s-seq3 { fill: var(--seq-3); } .s-seq5 { fill: var(--seq-5); }
+.l-mut { stroke: var(--muted); fill: none; } .l-txt { stroke: var(--text); fill: none; } .l-acc { stroke: var(--accent); fill: none; }
+svg text { font-family: Inter, sans-serif; fill: var(--text); }
+svg text.m { fill: var(--muted); }
+svg text.mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+.row { display: grid; grid-template-columns: minmax(0, 1.2fr) 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border); }
+.row:last-child { border-bottom: 1px solid var(--border); }
+.row svg { width: 200px; height: 100px; }
+.row p { margin: 0; font-size: 15px; color: var(--muted); }
+.person { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+.person svg { width: 200px; height: 243px; }
+.who { color: var(--accent-text); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+.qr-row { display: flex; gap: 20px; flex-wrap: wrap; }
+.qr { text-align: center; }
+.qr svg { width: 220px; height: 220px; display: block; margin: 0 auto 10px; border-radius: 16px; background: #fff; padding: 12px; }
+.qr b { display: block; }
+.qr span { color: var(--muted); font-size: 14px; }
+
+.ba { margin: 10px 0 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 10px; }
+.ba dt { font: 600 11px "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.ba dt.red { color: var(--accent-text); }
+.ba dd { margin: 0; font-size: 15px; color: var(--muted); }
+.ex { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: center; }
+.ex svg { width: 220px; height: 110px; }
+.price { margin-top: 10px !important; color: var(--text) !important; font-weight: 700; }
+.price span { display: block; font: 600 11px "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.more { font-size: 18px; color: var(--muted); margin: 24px 0 0; max-width: 820px; }
+.more b { color: var(--text); }
+.src { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.level { padding: 24px 22px 26px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.tiles > .card { grid-column: span 2; }
+.tiles > .card:nth-child(n+4) { grid-column: span 3; }
+.chibi { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 14px; color: var(--text); }
+
+@media (max-width: 860px) {
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .levels { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tiles > .card, .tiles > .card:nth-child(n+4) { grid-column: auto; }
+  .chibi { max-width: 150px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .g2, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ex { grid-template-columns: minmax(0, 1fr); }
+  .person { grid-template-columns: minmax(0, 1fr); }
+  .logo { display: none; }
+  .slide { padding-top: 32px; }
+}
+@media (max-width: 560px) {
+  .fig.wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .fig.wide svg { min-width: 720px; }
+}
+
+.hero { font-size: clamp(34px, 5.6vw, 60px); max-width: 980px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; max-width: 760px; }
+.facts > div { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; min-height: 112px; }
+.facts b { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin-bottom: 6px; }
+.facts > div:first-child b { color: var(--accent-text); }
+.facts span { color: var(--muted); font-size: 14px; }
+html:not(.staged) .facts { grid-template-columns: minmax(0, 1fr); }
+html.staged .hero { font-size: 56px; margin-bottom: 14px; }
+/* step flow and task map: rows on the stage, one column in the feed */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.3fr) 48px minmax(0, 1fr); align-items: center; gap: 10px; padding: 18px; margin-bottom: 18px; }
+.fl { border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; background: var(--bg); }
+.fl b { display: block; font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.fl span { display: block; color: var(--muted); font-size: 14px; }
+.fl.mid { border-color: var(--text); }
+.fl.acc { background: var(--accent); border-color: var(--accent); }
+.fl.acc b, .fl.acc span { color: var(--on-accent); }
+.arr { display: block; width: 48px; height: 20px; }
+.tmap-core { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 18px; border-radius: 999px; padding: 10px 26px; margin-bottom: 14px; }
+.tmap-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tmap-g .card { padding: 16px; }
+.tmap-g h3 { color: var(--accent-text); font-size: 16px; }
+.tmap-g p { margin: 0 0 6px; font-size: 14px; line-height: 1.4; }
+.tmap-next { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.tmap-next span { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 8px; padding: 4px 12px; margin-right: 10px; }
+html:not(.staged) .flow { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+html:not(.staged) .flow .arr { transform: rotate(90deg); margin: 0 auto; }
+html:not(.staged) .tmap-g { grid-template-columns: minmax(0, 1fr); }
+html:not(.staged) [data-slide="outcome"] .fig.wide, html:not(.staged) [data-slide="faq-1"] .fig.wide { display: none; }
+html:not(.staged) .ex { grid-template-columns: minmax(0, 1fr); }
+html:not(.staged) .ex svg { width: 100%; height: auto; }
+/* case slides: result in numbers, bars in scale */
+.cmp { padding: 22px 24px; }
+.cmp-cap { font: 600 12px "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.cmp-row { margin-bottom: 16px; }
+.cmp-row .lbl { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px; }
+.cmp-row .lbl b { font-size: 22px; font-weight: 900; letter-spacing: -.01em; white-space: nowrap; }
+.cmp-bar { height: 30px; border-radius: 8px; background: var(--muted); opacity: .45; }
+.cmp-row.now .cmp-bar { background: var(--accent); opacity: 1; }
+.cmp-row.now .lbl b { color: var(--accent-text); }
+.cmp-sum { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted); }
+.cmp-sum b { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; color: var(--text); }
+.case-shot { margin: 0; padding: 10px; }
+.case-shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+html.staged .case-shot img { max-height: 380px; object-fit: cover; object-position: top; }
+/* case slides: one case per slide, picture left, story right */
+.case1 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.case1 .ba { margin-top: 0; }
+.case1 .ba dd { font-size: 16px; }
+.nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin: 18px 0 0; }
+.nums b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.nums span { color: var(--muted); font-size: 13px; }
+.case-note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+html:not(.staged) .case1 { grid-template-columns: minmax(0, 1fr); }
+/* feed: on a phone (no stage) all slides go one after another, scrolled by finger */
+html:not(.staged) .slide { display: block; min-height: 0; padding-bottom: 40px; }
+html:not(.staged) .slide + .slide { border-top: 1px solid var(--border); }
+html:not(.staged) .tabs, html:not(.staged) .nav-foot { display: none; }
+html:not(.staged) .logo { display: block; flex: 1; }
+/* stage: every slide is the same 1200×675 frame, scaled to the screen */
+.stage-box { position: relative; margin: 0 auto; }
+html.staged, html.staged body { height: 100%; overflow: hidden; }
+html.staged #deck { max-width: 1640px; padding-inline: 16px; display: flex; flex-direction: column; height: 100%; }
+html.staged .stage-box { flex: none; }
+html.staged main { position: absolute; left: 0; top: 0; width: 1200px; height: 675px; transform-origin: 0 0; display: flex; flex-direction: column; background: var(--bg); }
+html.staged .slide { flex: 1; min-height: 0; padding: 26px 48px 0; overflow: hidden; }
+html.staged .kicker { margin-bottom: 10px; }
+html.staged .slide.on { display: flex; flex-direction: column; }
+html.staged .nav-foot { margin: 0; padding: 10px 48px 18px; }
+html.staged h1 { font-size: 72px; }
+html.staged h2 { font-size: 40px; margin-bottom: 14px; max-width: 1000px; }
+html.staged .lead { font-size: 20px; margin-bottom: 14px; }
+html.staged .card { padding: 18px 20px; }
+html.staged .grid { gap: 12px; }
+html.staged .fig { margin-bottom: 14px; }
+html.staged ul.ticks { gap: 6px; font-size: 16px; }
+html.staged .card p, html.staged .card li { font-size: 14px; }
+html.staged .chibi { max-width: 226px; margin-bottom: 4px; }
+html.staged [data-slide="why-now"] .card svg { display: block; width: 100%; height: auto; max-height: 150px; }
+html.staged [data-slide="faq-1"] .card svg { margin: 2px 0 6px !important; }
+html.staged [data-slide="faq-1"] .card p { font-size: 13px; line-height: 1.4; }
+html.staged [data-slide="faq-1"] .num { display: none; }
+html.staged [data-slide="faq-1"] h2 { margin-bottom: 6px; }
+html.staged [data-slide="faq-1"] .card { padding: 14px 18px; }
+html.staged [data-slide="faq-1"] h3, html.staged [data-slide="how"] h3 { font-size: 16px; margin-bottom: 4px; }
+html.staged [data-slide="how"] .card p, html.staged [data-slide="how"] .level p { font-size: 13px; line-height: 1.4; margin: 0; }
+html.staged [data-slide="how"] .tiles > .card { padding: 12px 18px 14px; }
+html.staged [data-slide="how"] .num { margin-bottom: 2px; font-size: 11px; }
+html.staged [data-slide="how"] .kicker { display: none; }
+html.staged [data-slide="how"] .chibi { margin-top: -10px; margin-bottom: -6px; }
+html.staged [data-slide="you-build"] .lead, html.staged [data-slide="faq-2"] .kicker { margin-bottom: 8px; }
+html.staged h2 { max-width: none; }
+html.staged .level { padding: 12px 20px 14px; }
+html.staged .tiles { margin-top: 12px; gap: 12px; }
+html.staged .ba dd { font-size: 13px; }
+html.staged .ex { grid-template-columns: 232px minmax(0, 1fr); gap: 14px; }
+html.staged .ex svg { width: 232px; height: 116px; }
+html.staged .person { grid-template-columns: 228px minmax(0, 1fr); }
+html.staged .person svg { width: 228px; height: 277px; }
+html.staged [data-slide="you-build"] .card p { font-size: 13px; line-height: 1.4; }
+html.staged [data-slide="faq-1"] .fig, html.staged [data-slide="faq-2"] .grid.g2 { margin-bottom: 6px; }
+html.staged [data-slide="faq-2"] .grid.g4 { margin-top: 8px !important; }
+html.staged [data-slide="faq-2"] .card p { font-size: 13px; line-height: 1.4; }
+html.staged [data-slide="faq-2"] .fig svg { max-height: 122px; display: block; margin: 0 auto; }
+html.staged [data-slide="signup"] h1 { font-size: 56px; }
+html:not(.staged) [data-slide="signup"] h1 { font-size: clamp(26px, 8vw, 34px); }
+html.staged .qr svg { width: 232px; height: 232px; }
+html.staged > body > #deck > footer { text-align: center; padding: 6px 16px 10px !important; }
+</style>
+</head>
+<body>
+<div id="deck">
+<header class="bar">
+  <div class="wrap">
+    <div class="logo">Мастерская <i>вайбкодинга</i></div>
+    <nav class="tabs" role="tablist" aria-label="Слайды" id="tabs"></nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" class="l-txt" stroke-width="2"/><path d="M12 7a5 5 0 0 0 0 10z" class="s-txt"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="slide" data-slide="cover" data-title="Обложка" role="tabpanel">
+<style data-fs>html.staged [data-slide=cover] .lead{font-size:36px!important}html.staged [data-slide=cover] .facts b{font-size:1.25em}.slide .lead,.slide .card p:not(.src),.slide .card li,.slide .facts span,.slide .qr span{color:var(--text)!important}html:not(.staged) [data-slide=hosts] .person img{max-width:220px}html:not(.staged) [data-slide^=faq] .card p{font-size:15px!important;line-height:1.45}</style>
+  <h1 class="hero">Онлайн-мастерская по <span class="red">внедрению ИИ</span> в бизнес и работу</h1>
+  <p class="lead" style="font-size:30px;max-width:980px;color:var(--text)">За 8 недель создайте личную систему свободы без лишних затрат и людей</p>
+  <div class="facts">
+    <div><b>21 января</b><span>старт</span></div>
+    <div><b>8 недель</b><span>длительность</span></div>
+    <div><b>Онлайн</b><span>формат</span></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-slide="why-now" data-title="Почему сейчас" role="tabpanel">
+<style data-fs>html.staged [data-slide=why-now] .lead{font-size:24px!important}html.staged [data-slide=why-now] .card p:not(.src){font-size:22px!important;line-height:1.4}html.staged [data-slide=why-now] .src{font-size:14px!important}</style>
+  <p class="kicker">Почему сейчас</p>
+  <h2>В 2027 году искусственный интеллект перестанет быть игрушкой</h2>
+  <p class="lead" style="max-width:1000px">Он станет решающим конкурентным преимуществом в малом и среднем бизнесе и карьере.</p>
+  <p class="lead" style="max-width:1000px">Настал момент истины: завоевать рынок можно так же быстро, как и потерять его. И ключевой рычаг — <b>внедрение технологии</b>.</p>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><p style="font-size:19px;color:var(--text)">Доля предпринимателей МСП, которые используют нейросети, выросла <b>с 17% до 53%</b> за год (ПСБ и «Опора России»).</p>
+      <p class="src">Опрос ПСБ и «Опоры России», индекс RSBI, август 2026</p></div>
+    <div class="card"><p style="font-size:19px;color:var(--text)">По прогнозу Gartner, компании с руководителями, грамотными в ИИ, к 2027 году обойдут конкурентов <b>на 20%</b> по финансовым показателям.</p>
+      <p class="src">Gartner, прогнозы по данным и аналитике, июнь 2025</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-slide="owners" data-title="Владельцу" role="tabpanel">
+<style data-fs>html.staged [data-slide=owners] .card li{font-size:17px!important;line-height:1.4}html.staged [data-slide=owners] .card h3{font-size:23px!important}html.staged [data-slide=owners] .card{padding:16px 22px!important}</style>
+  <p class="kicker">Что даст мастерская</p>
+  <h2>Если вы владелец бизнеса</h2>
+  <div class="grid g2" style="gap:14px">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><h3 style="margin:0;font-size:21px">Деньги</h3><ul class="ticks" style="font-size:17px;gap:8px"><li>Сэкономите или полностью избавитесь от затрат на исполнителей.</li><li>Научитесь создавать сайты, приложения и новые сервисы без разработчиков, ТЗ и бюджетов на агентство.</li></ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3 style="margin:0;font-size:21px">Контроль</h3><ul class="ticks" style="font-size:17px;gap:8px"><li>Обретёте прозрачность в цифрах по маркетингу, финансам, продажам и почувствуете контроль и спокойствие за бизнес.</li><li>Сократите ошибки из-за человеческого фактора или избавитесь от них.</li></ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V7a3 3 0 0 1 6 0"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg><h3 style="margin:0;font-size:21px">Независимость</h3><ul class="ticks" style="font-size:17px;gap:8px"><li>Снизите зависимость от сотрудников и подрядчиков.</li><li>Оцифруете, упакуете, систематизируете бизнес быстро и без расходов на специалистов.</li></ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 style="margin:0;font-size:21px">Скорость</h3><ul class="ticks" style="font-size:17px;gap:8px"><li>Сможете проверять идеи за дни, а не месяцы.</li><li>Обойдёте конкурентов, которые откладывают внедрение ИИ.</li></ul></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-slide="managers" data-title="Руководителю" role="tabpanel">
+<style data-fs>html.staged [data-slide=managers] .card li{font-size:21px!important;line-height:1.4}html.staged [data-slide=managers] .card .ticks{gap:12px!important}html.staged [data-slide=managers] .card h3{font-size:27px!important}html.staged [data-slide=managers] .card svg{width:40px;height:40px}html.staged [data-slide=managers] .card{padding:28px 26px!important}html:not(.staged) [data-slide=managers] .grid{grid-template-columns:minmax(0,1fr)!important}</style>
+  <p class="kicker">Что даст мастерская</p>
+  <h2>Если вы руководитель или специалист</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 style="margin:0;font-size:21px">Время</h3><ul class="ticks" style="font-size:18px;gap:8px"><li>Вернёте себе часы, которые каждую неделю уходили на рутину.</li><li>Ускорите работу отдела, сделаете её прозрачнее — и получите преимущество в глазах руководства.</li></ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><h3 style="margin:0;font-size:21px">Самостоятельность</h3><ul class="ticks" style="font-size:18px;gap:8px"><li>Будете делать инструменты сами, без согласования бюджета и помощи других отделов и специалистов.</li></ul></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><h3 style="margin:0;font-size:21px">Карьера</h3><ul class="ticks" style="font-size:18px;gap:8px"><li>Существенно вырастете в стоимости и ценности для компании и на рынке.</li><li>Получите весомый аргумент для повышения.</li></ul></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-slide="difference" data-title="Отличия" role="tabpanel">
+<style data-fs>html.staged [data-slide=difference] .card h3{font-size:24px}html.staged [data-slide=difference] .card p{font-size:20px!important;line-height:1.4}</style>
+  <p class="kicker">Чем мастерская отличается от обучений и курсов?</p>
+  <h2>Это не курс в записи, а практическая работа над <span class="red">собственным проектом!</span></h2>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><h3>Свой проект, а не учебный.</h3><p style="font-size:17px">С первой недели вы работаете над задачей из своего бизнеса.</p></div>
+    <div class="card"><h3>Группа вашего уровня.</h3><p style="font-size:17px">Новички и опытные пользователи работают отдельно.</p></div>
+    <div class="card"><h3>Наставник рядом.</h3><p style="font-size:17px">Эфиры, разборы и ответы в чате от наставника не абстрактны, а нацелены на помощь в создании вашего проекта.</p></div>
+    <div class="card"><h3>На выходе — внедрение.</h3><p style="font-size:17px">Работающее решение, а не конспект.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-slide="what-you-build" data-title="Что сделаете" role="tabpanel">
+<style data-fs>html:not(.staged) [data-slide=what-you-build] .grid{grid-template-columns:minmax(0,1fr)!important}</style>
+  <h2>Что вы сделаете своими руками</h2>
+  <p class="lead" style="max-width:1100px;font-size:17px">Выберите одну задачу — свою или из списка — и за 8 недель доведите её до работающего решения. Например:</p>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch"><div class="card" style="padding:13px 14px"><h3 style="color:var(--accent,#e00);font-size:17px;margin-bottom:7px">Маркетинг</h3><ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:1.35;color:var(--muted)"><li style="margin-bottom:6px"><b style="color:var(--text)">Цифровые сотрудники:</b> маркетолог, дизайнер, копирайтер, верстальщик и разработчик.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Сайт компании:</b> многостраничный или продающий лендинг.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Мобильное приложение</b> для ваших клиентов.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Презентация</b> компании или продукта.</li></ul></div><div class="card" style="padding:13px 14px"><h3 style="color:var(--accent,#e00);font-size:17px;margin-bottom:7px">Продажи и клиенты</h3><ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:1.35;color:var(--muted)"><li style="margin-bottom:6px"><b style="color:var(--text)">Цифровые сотрудники:</b> сервисный менеджер или менеджер заботы.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Обработка заявок и служба заботы:</b> бот проводит опросы, отвечает клиентам на типовые вопросы, квалифицирует и передаёт менеджеру.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Поиск клиентских баз в B2B</b> за минуты.</li></ul></div><div class="card" style="padding:13px 14px"><h3 style="color:var(--accent,#e00);font-size:17px;margin-bottom:7px">Финансы и цифры</h3><ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:1.35;color:var(--muted)"><li style="margin-bottom:6px"><b style="color:var(--text)">Цифровые сотрудники:</b> финансовый менеджер и аналитик.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Дашборды</b> по финансам, продажам, маркетингу и производству с автоматическим обновлением данных.</li></ul></div><div class="card" style="padding:13px 14px"><h3 style="color:var(--accent,#e00);font-size:17px;margin-bottom:7px">Команда</h3><ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:1.35;color:var(--muted)"><li style="margin-bottom:6px"><b style="color:var(--text)">Цифровой менеджер по подбору:</b> разбор резюме, первичные интервью, онбординг и обучение новичков.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Протоколы встреч и звонков:</b> расшифровка, итоги, задачи по ответственным и контроль исполнения.</li><li style="margin-bottom:6px"><b style="color:var(--text)">База знаний</b> из того, что уже лежит в почте, мессенджерах и переписках.</li></ul></div><div class="card" style="padding:13px 14px"><h3 style="color:var(--accent,#e00);font-size:17px;margin-bottom:7px">Документы и рутина</h3><ul style="list-style:none;padding:0;margin:0;font-size:12px;line-height:1.35;color:var(--muted)"><li style="margin-bottom:6px"><b style="color:var(--text)">Личный ассистент руководителя:</b> почта, календарь, напоминания, подготовка к встречам.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Документы за минуты:</b> КП, договоры, отчёты и счета по шаблону.</li><li style="margin-bottom:6px"><b style="color:var(--text)">Все переписки бизнеса в одном окне:</b> сообщения из мессенджеров, почты и соцсетей в одном месте, ИИ подсвечивает срочные и забытые диалоги. <span class="flag">⚑</span></li></ul></div></div>
+  <p class="more" style="font-size:16px;margin-top:8px"><b>Хорошая новость:</b> если вы успеете досрочно выполнить свою задачу — приступите к следующей!</p>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-slide="case-meetings" data-title="Что соберёте вы" role="tabpanel">
+<style data-mv>html.staged [data-slide="case-meetings"] .lead{margin-bottom:8px}html.staged [data-slide="case-meetings"] .card p{font-size:13px;line-height:1.4}</style>
+  <p class="kicker">ИИ против подрядчика и сотрудника</p>
+  <h2>Сравните сами</h2>
+  <div class="grid g3" style="margin-top:6px;align-items:stretch"><div class="card" style="padding:20px 18px 12px"><h3 style="font-size:21px;margin:0 0 2px">Сайт компании</h3><p style="font-size:13px;color:var(--muted);margin:0 0 16px;min-height:3.9em;line-height:1.3">многостраничный или лендинг</p><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">Веб-студия</span><span style="font-size:18px;font-weight:800;color:var(--text);text-align:right">350–800 тыс. ₽</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:100%;height:14px;border-radius:6px;background:var(--accent)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">+ поддержка от 10 тыс. ₽ в месяц — от 120 тыс. ₽ в год</p></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">Сами с ИИ</span><span style="font-size:18px;font-weight:800;color:var(--ok);text-align:right">~5 000 ₽ в месяц</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:3%;height:14px;border-radius:6px;background:var(--ok)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">подписка на нейросеть и другие мелкие расходы</p></div></div><div class="card" style="padding:20px 18px 12px"><h3 style="font-size:21px;margin:0 0 2px">ИИ-администратор</h3><p style="font-size:13px;color:var(--muted);margin:0 0 16px;min-height:3.9em;line-height:1.3">круглосуточно отвечает на вопросы клиентов в мессенджерах и на сайте, записывает и передаёт заявки менеджеру</p><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">Сотрудник</span><span style="font-size:18px;font-weight:800;color:var(--text);text-align:right">~87 тыс. ₽ в месяц</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:100%;height:14px;border-radius:6px;background:var(--accent)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">больше 1 млн ₽ в год, без налогов работодателя</p></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">ИИ-администратор</span><span style="font-size:18px;font-weight:800;color:var(--ok);text-align:right">~5 000 ₽ в месяц</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:3%;height:14px;border-radius:6px;background:var(--ok)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">подписка на нейросеть и другие мелкие расходы, работает круглосуточно</p></div></div><div class="card" style="padding:20px 18px 12px"><h3 style="font-size:21px;margin:0 0 2px">Финансовый дашборд</h3><p style="font-size:13px;color:var(--muted);margin:0 0 16px;min-height:3.9em;line-height:1.3">выручка, расходы, прибыль</p><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">BI-подрядчик</span><span style="font-size:18px;font-weight:800;color:var(--text);text-align:right">от 300 тыс. ₽</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:100%;height:14px;border-radius:6px;background:var(--accent)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">+ поддержка от 10 тыс. ₽ в месяц — от 120 тыс. ₽ в год</p></div><div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px"><span style="font-size:13px;color:var(--muted)">Сами с ИИ</span><span style="font-size:18px;font-weight:800;color:var(--ok);text-align:right">~5 000 ₽ в месяц</span></div><div style="background:rgba(255,255,255,.06);border-radius:6px"><div style="width:2%;height:14px;border-radius:6px;background:var(--ok)"></div></div><p style="font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.35;min-height:2.7em">подписка на нейросеть и другие мелкие расходы</p></div></div></div>
+  <p class="src" style="margin-top:10px">Цены: vc.ru — разбор цен веб-студии, 2026 (средний уровень); hh.ru — средняя зарплата менеджера в России, январь — октябрь 2025; kokoc.com — разработка дашбордов. Длина шкал — пропорции, не точный масштаб.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-slide="case-sonya" data-title="Как проходит" role="tabpanel">
+<style data-mv>html.staged [data-slide="case-sonya"] h3{font-size:16px;margin-bottom:4px}html.staged [data-slide="case-sonya"] .card p{font-size:13px;line-height:1.4;margin:0}</style>
+<style data-fs>html.staged [data-slide=case-sonya] .lead{font-size:26px!important;margin:10px 0 34px!important}html.staged [data-slide=case-sonya] .card{padding:34px 30px!important;min-height:250px}html.staged [data-slide=case-sonya] .card h3{font-size:32px!important;margin-bottom:14px!important}html.staged [data-slide=case-sonya] .card p{font-size:22px!important;line-height:1.45}</style>
+  <h2>Как проходит мастерская</h2>
+  <p class="lead" style="max-width:1100px;font-size:18px;color:var(--text)"><b>Группы по уровню подготовки.</b> Вы работаете вместе с теми, кто на одной с вами ступени:</p>
+  <div class="grid g3">
+    <div class="card"><h3>Новичок</h3><p>Ещё не работали с нейросетями или пробовали пару раз.</p></div>
+    <div class="card"><h3>Начинающий</h3><p>Регулярно пользуетесь чат-ботами, но своих решений ещё не собирали.</p></div>
+    <div class="card"><h3>Опытный</h3><p>Уже автоматизировали задачи с помощью ИИ и хотите выйти на новый уровень.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-slide="case-svyazka" data-title="Формат" role="tabpanel">
+<style data-fs>html.staged [data-slide=case-svyazka] .card h3{font-size:20px}html.staged [data-slide=case-svyazka] .card{padding:18px 22px!important}html.staged [data-slide=case-svyazka] .card p{font-size:16px!important;line-height:1.4}html:not(.staged) [data-slide=case-svyazka] .grid{grid-template-columns:minmax(0,1fr)!important}</style>
+  <p class="kicker">Формат</p>
+  <h2>Как устроена работа на мастерской</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3 style="margin:0">Вводный урок вживую</h3><p>На старте Виктор в прямом эфире объясняет, как начать работу над проектом. Запись остаётся на платформе.</p></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/><path d="M2 18l10 5 10-5"/></svg><h3 style="margin:0">Разбивка на группы</h3><p>Участники распределяются по группам в зависимости от уровня опыта: новичок, начинающий, опытный.</p></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3 style="margin:0">Еженедельные онлайн-разборы с Виктором</h3><p>Обратная связь по ключевым моментам и разборы ваших проектов. Все встречи остаются в записи. Если вы не успели прийти на встречу — разберём ваш вопрос из чата.</p></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg><h3 style="margin:0">Хакатоны в группах</h3><p>Участники договариваются о времени и вместе работают над проектами онлайн: делятся результатами, штурмят, подсказывают друг другу.</p></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><h3 style="margin:0">Чат участников</h3><p>Делитесь результатами, задавайте вопросы и помогайте друг другу между встречами.</p></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 style="margin:0">Самостоятельная работа</h3><p>В удобное время и в своём темпе. Закончили проект раньше — берите следующий.</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide-off" data-slide="you-build" data-title="Что соберёте вы" role="tabpanel" hidden></section>
+
+<!-- 11 -->
+<section class="slide-off" data-slide="how" data-title="Как проходит" role="tabpanel" hidden></section>
+
+<!-- 12 -->
+<section class="slide" data-slide="hosts" data-title="Ведущие" role="tabpanel">
+  <h2>Кто проводит мастерскую</h2>
+  <div class="grid g2">
+    <div class="card person">
+      <img src="data:image/jpeg;base64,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" alt="Виктор Васечка" style="display:block;width:100%;height:auto;aspect-ratio:140/170;object-fit:cover;border-radius:14px">
+      <div><h3>Виктор Васечка</h3><div class="who">Ведущий мастерской</div>
+        <ul class="ticks">
+          <li><b>10+ лет</b> внедряет IT-автоматизацию в бизнес: застройщики, производство, ГОСы (Минстрой), торговые компании, малый и средний бизнес.</li>
+          <li><b>130+ проектов</b> по цифровизации бизнес-процессов</li>
+          <li>Среди клиентов — лидеры рынка РФ в своих сферах: Грюнвальд, Хеликс, Тензо-М, Нескучные финансы</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card person">
+      <img src="data:image/jpeg;base64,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" alt="Максим Шаргородский" style="display:block;width:100%;height:auto;aspect-ratio:140/170;object-fit:cover;border-radius:14px">
+      <div><h3>Максим Шаргородский</h3><div class="who">Организатор мастерской</div>
+        <ul class="ticks">
+          <li><b>100+</b> обучающих мероприятий организовал</li>
+          <li><b>5000+</b> предпринимателей и управленцев прошли через его программы</li>
+          <li>Партнёры: Максим Батырев, Радислав Гандапас, Игорь Рызов, Александр Фридман, Владимир Тарасов</li>
+          <li>Клиенты: «МегаФон», «ТехноНИКОЛЬ», «Татнефть», «КАМАЗ», «Билайн», «Додо Пицца», «Совкомбанк» и ещё 100+ компаний</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-slide="outcome" data-title="Результат" role="tabpanel">
+<style data-fs>html.staged [data-slide=outcome] ul.ticks{font-size:30px!important;gap:34px!important;max-width:1200px!important}</style>
+  <h2>Что у вас будет через 8 недель</h2>
+  <ul class="ticks" style="font-size:22px;gap:22px;max-width:1000px">
+    <li><b>Работающее решение</b> для вашего бизнеса, которое вы запустите прямо во время мастерской.</li>
+    <li><b>Навык, который окупается каждый день.</b> Вы умеете превращать задачи бизнеса в работающие ИИ-решения — без программистов и подрядчиков.</li>
+    <li><b>План,</b> что внедрять дальше в вашем бизнесе или работе.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-slide="faq-1" data-title="Вопросы 1" role="tabpanel">
+  <h2>Частые вопросы</h2>
+  <div class="grid g4">
+    <div class="card"><h3>«Я не знаю, с какой задачей прийти на программу»</h3><p style="font-size:13px;line-height:1.4">На старте мы поможем вам определить ту самую область в вашем бизнесе или работе, где искусственный интеллект будет наиболее полезен.</p></div>
+    <div class="card"><h3>«Подойдёт ли мне, если я новичок — или, наоборот, уже уверенный пользователь?»</h3><p style="font-size:13px;line-height:1.4">Да. Вы будете в группе своего уровня. Новичку помогут мягко включиться и получить первый результат, опытному — взять задачу «на вырост» и довести её до конца.</p></div>
+    <div class="card"><h3>«Не знаю, какую нейросеть подключить и как»</h3><p style="font-size:13px;line-height:1.4">До старта есть подготовительный блок: поможем выбрать и подключить.</p></div>
+    <div class="card"><h3>«У меня сложности с техникой»</h3><p style="font-size:13px;line-height:1.4">Вся прелесть работы с ИИ в том, что задачи можно ставить голосом и текстом, как в обычной переписке в мессенджере. Достаточно понять принцип и получить первый результат — для этого и нужна мастерская.</p></div>
+    <div class="card"><h3>«Нейросети не работают в России, нужен VPN, не получится оплатить»</h3><p style="font-size:13px;line-height:1.4">В подготовительном блоке разберём варианты подключения и оплаты, включая решения без VPN: Алиса, Kimi и Z.ai.</p></div>
+    <div class="card"><h3>«Я не программист»</h3><p style="font-size:13px;line-height:1.4">Мы обучаем методу работы с ИИ для обычных людей: вы описываете задачу текстом или аудиосообщением, ИИ пишет код. Этот подход называют вайбкодингом.</p></div>
+    <div class="card"><h3>«Боюсь не успеть по времени»</h3><p style="font-size:13px;line-height:1.4">ИИ для этого и создан — чтобы освободить ваше время. Потратите пару часов в неделю сейчас, освободив недели и месяцы в ближайший год. Кроме того, в мастерской нет отдельных домашних заданий, мы внедряем ИИ в существующую работу, делая ее проще, дешевле и быстрее.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-slide="faq-2" data-title="Вопросы 2" role="tabpanel">
+  <h2>Частые вопросы</h2>
+  <div class="grid g4">
+    <div class="card"><h3>«Дорого, не окупится»</h3><p style="font-size:13px;line-height:1.4">Большинство решений, которые внедряют участники, окупают стоимость в 5-15 раз уже во время мастерской. Полученные навыки и решения в дальнейшем могут окупиться стократно и стать лучшей инвестицией года.</p></div>
+    <div class="card"><h3>«Сколько ещё платить за нейросети?»</h3><p style="font-size:13px;line-height:1.4">Подписка Claude — от $20 в месяц. Для ежедневной работы над проектом удобнее тариф от $100. Как оплатить из России — разберём в подготовительном блоке.</p></div>
+    <div class="card"><h3>«Боюсь загружать данные компании»</h3><p style="font-size:13px;line-height:1.4">Разберём, какие данные можно отдавать нейросети, а какие нет, и как работать безопасно. Данные участников мы не используем и не раскрываем.</p></div>
+    <div class="card"><h3>«Через полгода всё устареет»</h3><p style="font-size:13px;line-height:1.4">Мы учим принципу управления ИИ-агентами, а не кнопкам конкретной программы. Овладев принципами, вы сможете использовать все дальнейшие обновления в свою пользу.</p></div>
+    <div class="card"><h3>«Проще нанять фрилансера или агентство»</h3><p style="font-size:13px;line-height:1.4">Управление ИИ становится таким же навыком, как когда-то умение работать в MS Office или пользоваться таблицами. Чтобы понять, что именно делегировать, а что можно сделать самому, важно получить базовый опыт работы с программами.</p></div>
+    <div class="card"><h3>«Пробовал ChatGPT — ерунда»</h3><p style="font-size:13px;line-height:1.4">Чат и агент — разные вещи: агент делает работу, а не просто отвечает. На мастерской вы увидите реальные возможности современных нейросетей и научитесь их использовать на пользу бизнеса.</p></div>
+    <div class="card"><h3>«Сотрудники не будут этим пользоваться»</h3><p style="font-size:13px;line-height:1.4">Возьмите сотрудника с собой: вы работаете над одним проектом, и в команде появляются обученные руки.</p></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-slide="terms" data-title="Условия" role="tabpanel">
+  <h2>Условия участия</h2>
+  <ul class="ticks" style="font-size:19px;gap:10px;max-width:1050px">
+    <li>Старт — <b>21 января 2027</b>. 8 недель, онлайн.</li>
+    <li>Стоимость — <b>70 000 ₽</b>.</li>
+    <li>Приходите с сотрудником. До двух человек из вашей команды работают с вами над одним проектом. Стоимость одного дополнительного места — <b>35 000 ₽</b>.</li>
+    <li>Подписку на нейросеть оплачиваете отдельно — от $20 в месяц.</li>
+    <li>Количество мест ограничено.</li>
+  </ul>
+  <div class="card" style="margin-top:14px;max-width:1050px;padding:16px 22px;border:2px solid var(--accent)">
+    <p class="kicker">Бонус при оплате до 31 декабря</p>
+    <h3 style="font-size:22px;margin:0 0 8px">Ваш ИИ-совет директоров 2027: Илон Маск, Уоррен Баффетт, Федор Овчинников, Сергей Галицкий</h3>
+    <p style="font-size:17px;margin:0 0 6px">Мы собрали для вас нейро-совет директоров, обучив его на основе всех интервью, статей и высказываний великих предпринимателей.</p>
+    <p style="font-size:17px;margin:0">Теперь вы можете обсудить стратегию развития и важное решение с самыми богатыми и выдающимися предпринимателями России и мира.</p>
+  </div>
+  <p class="src" style="margin-top:10px">Цена подписки: Anthropic, декабрь 2026.</p>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-slide="signup" data-title="Запись" role="tabpanel">
+  <p class="kicker">Как записаться</p>
+  <h1>Напишите Максиму Шаргородскому — <span class="red">задайте вопросы и забронируйте место.</span></h1>
+  <div class="qr-row" style="margin-top:28px">
+    <div class="qr">
+      <svg viewBox="0 0 25 25" role="img" aria-label="QR-код: Telegram Максима Шаргородского" shape-rendering="crispEdges"><path class="qrline" stroke="#000" d="M0 0.5h7m1 0h1m1 0h1m2 0h1m4 0h7m-25 1h1m5 0h1m1 0h3m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h2m1 0h1m-14 1h1m2 0h10m1 0h1m1 0h2m2 0h1m1 0h3m-25 1h2m1 0h1m3 0h1m5 0h3m4 0h4m-22 1h2m2 0h1m3 0h2m1 0h1m1 0h2m3 0h2m2 0h1m-25 1h2m2 0h1m3 0h2m1 0h2m1 0h4m1 0h1m1 0h4m-24 1h3m1 0h8m2 0h1m2 0h1m5 0h1m-25 1h5m3 0h2m2 0h2m1 0h2m3 0h1m2 0h1m-24 1h2m2 0h1m1 0h3m6 0h1m1 0h1m2 0h5m-25 1h1m2 0h2m2 0h1m4 0h1m1 0h1m2 0h3m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h2m1 0h2m2 0h1m2 0h5m1 0h2m-16 1h2m3 0h1m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h4m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h6m1 0h2m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m3 0h2m4 0h2m2 0h5m-25 1h1m5 0h1m2 0h1m2 0h1m5 0h3m1 0h3m-25 1h7m1 0h2m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1"/></svg>
+      <b>Telegram</b><span>@mshargorodsky</span>
+    </div>
+    <div class="qr">
+      <a href="https://max.ru/u/f9LHodD0cOIISqwcnbTO1JXeEgm35LCVqbsJ1w4H5EopUYxoj9lSWHgvheM" style="color:inherit;text-decoration:none"><svg viewBox="0 0 37 37" role="img" aria-label="QR-код: Max Максима Шаргородского" shape-rendering="crispEdges"><path class="qrline" stroke="#000" d="M0 0.5h7M14 0.5h3M18 0.5h5M25 0.5h3M30 0.5h7M0 1.5h1M6 1.5h1M8 1.5h2M12 1.5h1M14 1.5h1M17 1.5h1M20 1.5h1M26 1.5h1M28 1.5h1M30 1.5h1M36 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M8 2.5h2M12 2.5h1M14 2.5h1M16 2.5h1M18 2.5h1M20 2.5h2M24 2.5h1M26 2.5h3M30 2.5h1M32 2.5h3M36 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h1M13 3.5h3M17 3.5h1M19 3.5h3M23 3.5h1M25 3.5h2M30 3.5h1M32 3.5h3M36 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M9 4.5h5M18 4.5h3M23 4.5h2M28 4.5h1M30 4.5h1M32 4.5h3M36 4.5h1M0 5.5h1M6 5.5h1M10 5.5h1M14 5.5h1M16 5.5h1M18 5.5h1M20 5.5h1M22 5.5h1M24 5.5h1M26 5.5h1M28 5.5h1M30 5.5h1M36 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h1M28 6.5h1M30 6.5h7M8 7.5h1M10 7.5h3M15 7.5h1M18 7.5h2M26 7.5h3M0 8.5h1M6 8.5h1M8 8.5h1M11 8.5h2M14 8.5h2M18 8.5h1M21 8.5h2M25 8.5h2M28 8.5h3M33 8.5h3M0 9.5h1M2 9.5h1M4 9.5h1M9 9.5h1M11 9.5h1M14 9.5h1M18 9.5h1M23 9.5h7M31 9.5h2M34 9.5h2M1 10.5h3M6 10.5h2M9 10.5h2M14 10.5h1M17 10.5h2M20 10.5h1M24 10.5h4M29 10.5h1M32 10.5h1M34 10.5h3M1 11.5h1M3 11.5h3M8 11.5h2M15 11.5h2M18 11.5h1M20 11.5h1M22 11.5h3M26 11.5h1M29 11.5h2M36 11.5h1M1 12.5h6M9 12.5h1M11 12.5h1M14 12.5h1M16 12.5h2M19 12.5h3M24 12.5h1M28 12.5h1M30 12.5h2M36 12.5h1M0 13.5h1M2 13.5h1M8 13.5h3M14 13.5h1M16 13.5h2M19 13.5h2M25 13.5h1M27 13.5h1M31 13.5h1M33 13.5h1M35 13.5h1M0 14.5h1M2 14.5h2M5 14.5h3M9 14.5h1M15 14.5h3M20 14.5h1M24 14.5h5M30 14.5h4M36 14.5h1M1 15.5h1M3 15.5h3M17 15.5h3M29 15.5h1M31 15.5h1M33 15.5h4M0 16.5h1M2 16.5h1M4 16.5h1M6 16.5h2M9 16.5h1M12 16.5h1M14 16.5h3M21 16.5h2M24 16.5h4M29 16.5h2M32 16.5h1M34 16.5h2M0 17.5h2M3 17.5h1M7 17.5h2M12 17.5h2M18 17.5h6M26 17.5h1M28 17.5h1M30 17.5h2M33 17.5h1M35 17.5h1M0 18.5h1M3 18.5h1M6 18.5h1M8 18.5h3M13 18.5h1M15 18.5h1M17 18.5h1M19 18.5h2M23 18.5h1M27 18.5h4M32 18.5h1M34 18.5h1M36 18.5h1M1 19.5h3M5 19.5h1M9 19.5h1M12 19.5h1M18 19.5h1M22 19.5h2M28 19.5h3M33 19.5h1M36 19.5h1M2 20.5h5M8 20.5h4M13 20.5h3M19 20.5h7M27 20.5h4M32 20.5h2M1 21.5h4M7 21.5h2M11 21.5h1M14 21.5h2M18 21.5h2M22 21.5h2M27 21.5h1M29 21.5h1M32 21.5h1M34 21.5h1M1 22.5h1M3 22.5h1M6 22.5h4M14 22.5h2M18 22.5h1M20 22.5h1M22 22.5h1M27 22.5h1M31 22.5h3M35 22.5h2M0 23.5h1M4 23.5h1M9 23.5h4M14 23.5h1M22 23.5h2M27 23.5h1M31 23.5h3M35 23.5h1M1 24.5h10M13 24.5h1M16 24.5h6M24 24.5h2M27 24.5h1M29 24.5h2M36 24.5h1M0 25.5h1M2 25.5h2M5 25.5h1M9 25.5h2M13 25.5h1M16 25.5h2M19 25.5h3M23 25.5h1M25 25.5h3M29 25.5h1M31 25.5h1M33 25.5h2M0 26.5h1M6 26.5h5M12 26.5h1M14 26.5h1M17 26.5h1M21 26.5h1M24 26.5h1M27 26.5h2M32 26.5h2M35 26.5h2M0 27.5h1M2 27.5h1M4 27.5h1M9 27.5h2M12 27.5h4M19 27.5h1M24 27.5h1M27 27.5h1M30 27.5h5M36 27.5h1M0 28.5h1M2 28.5h1M4 28.5h3M8 28.5h1M11 28.5h1M14 28.5h1M16 28.5h3M20 28.5h5M26 28.5h8M35 28.5h1M8 29.5h1M10 29.5h4M16 29.5h2M19 29.5h3M23 29.5h1M27 29.5h2M32 29.5h1M0 30.5h7M10 30.5h1M13 30.5h1M15 30.5h2M19 30.5h1M21 30.5h5M28 30.5h1M30 30.5h1M32 30.5h1M36 30.5h1M0 31.5h1M6 31.5h1M9 31.5h1M12 31.5h2M15 31.5h1M17 31.5h3M24 31.5h1M26 31.5h3M32 31.5h1M35 31.5h2M0 32.5h1M2 32.5h3M6 32.5h1M9 32.5h2M13 32.5h2M16 32.5h1M20 32.5h1M22 32.5h2M26 32.5h7M34 32.5h3M0 33.5h1M2 33.5h3M6 33.5h1M9 33.5h1M12 33.5h1M16 33.5h1M18 33.5h2M21 33.5h3M25 33.5h1M30 33.5h1M34 33.5h1M36 33.5h1M0 34.5h1M2 34.5h3M6 34.5h1M10 34.5h4M15 34.5h2M18 34.5h1M20 34.5h2M26 34.5h1M28 34.5h1M34 34.5h3M0 35.5h1M6 35.5h1M9 35.5h1M11 35.5h1M14 35.5h1M19 35.5h2M22 35.5h1M24 35.5h1M27 35.5h2M30 35.5h1M32 35.5h2M36 35.5h1M0 36.5h7M8 36.5h1M10 36.5h3M14 36.5h4M19 36.5h1M21 36.5h1M24 36.5h2M28 36.5h1M30 36.5h2M34 36.5h1M36 36.5h1"/></svg>
+      <b>Max</b><span>написать в Max</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="nav-foot">
+  <button type="button" id="prev">← Назад</button>
+  <span class="count" id="count"></span>
+  <button type="button" class="next" id="next">Дальше →</button>
+</div>
+</main>
+<footer class="muted" style="font-size:13px;padding-bottom:24px">ИП Шаргородский Максим Михайлович · ИНН 165506620376 · <a href="/offer/" style="color:inherit">Публичная оферта</a></footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem('vw-theme'); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('vw-theme', next); } catch (e) {}
+  });
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('tabs');
+  var buttons = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.title = (i + 1) + ' · ' + s.getAttribute('data-title');
+    b.setAttribute('aria-label', b.title);
+    b.addEventListener('click', function () { show(i, true); });
+    bar.appendChild(b);
+    return b;
+  });
+  var current = 0;
+  function show(i, push) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === current); });
+    buttons.forEach(function (b, k) { b.setAttribute('aria-selected', k === current ? 'true' : 'false'); b.classList.toggle('done', k < current); });
+    document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === slides.length - 1;
+    if (push) {
+      try { var u = new URL(location.href); u.searchParams.set('tab', slides[current].getAttribute('data-slide')); history.replaceState(null, '', u); } catch (e) {}
+      if (root.classList.contains('staged')) window.scrollTo(0, 0); else slides[current].scrollIntoView();
+    }
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1, true); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1, true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(current + 1, true);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1, true);
+  });
+  var start = 0;
+  try {
+    var want = new URLSearchParams(location.search).get('tab');
+    slides.forEach(function (s, k) { if (s.getAttribute('data-slide') === want) start = k; });
+  } catch (e) {}
+  show(start, false);
+
+  var main = document.querySelector('main');
+  var box = document.createElement('div');
+  box.className = 'stage-box';
+  main.parentNode.insertBefore(box, main);
+  box.appendChild(main);
+  var head = document.querySelector('.bar');
+  var foot = document.querySelector('#deck > footer');
+  function fit() {
+    var staged = false;
+    root.classList.toggle('staged', staged);
+    if (!staged) { main.style.transform = ''; box.style.width = box.style.height = ''; return; }
+    var h = innerHeight - head.offsetHeight - foot.offsetHeight - 8;
+    var k = Math.min((Math.min(innerWidth, 1640) - 32) / 1200, h / 675);
+    main.style.transform = 'scale(' + k + ')';
+    box.style.width = 1200 * k + 'px';
+    box.style.height = 675 * k + 'px';
+    box.style.marginTop = '8px';
+  }
+  addEventListener('resize', fit);
+  fit();
+  if (!root.classList.contains('staged') && start > 0) slides[start].scrollIntoView();
+})();
+</script>
+</body>
+</html>
+
